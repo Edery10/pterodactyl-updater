@@ -6,10 +6,6 @@ quit() {
 }
 
 clear
-echo ""
-echo "Sparked Host Pterodactyl Updater"
-echo "Developed by harry.w@sparkedhost.com"
-echo ""
 
 if [ $EUID -ne 0 ]; then
   echo "Please run the command with sudo."
@@ -47,7 +43,7 @@ if [ -d /var/www/pterodactyl ]; then
       mkdir /srv/updater
     fi
     echo "Downloading Panel update script.."
-    curl -o /srv/updater/panel.sh https://raw.githubusercontent.com/SparkedHost/Pterodactyl-Updater/develop/panel.sh
+    curl -o /srv/updater/panel.sh https://raw.githubusercontent.com/Edery10/pterodactyl-updater/develop/panel.sh
     echo "Adding Panel update script to crontab.."
     crontab -l | {
       cat
@@ -61,7 +57,7 @@ if [ -d /var/lib/pterodactyl ]; then
       mkdir /srv/updater
     fi
     echo "Downloading Wings update script.."
-    curl -o /srv/updater/wings.sh https://raw.githubusercontent.com/SparkedHost/Pterodactyl-Updater/develop/wings.sh
+    curl -o /srv/updater/wings.sh https://raw.githubusercontent.com/Edery10/pterodactyl-updater/develop/wings.sh
     echo "Adding Wings update script to crontab.."
     crontab -l | {
       cat
@@ -69,7 +65,7 @@ if [ -d /var/lib/pterodactyl ]; then
     } | crontab -
 fi
 echo "Downloading main update script.."
-curl -o /srv/updater/update.sh https://raw.githubusercontent.com/SparkedHost/Pterodactyl-Updater/develop/update.sh
+curl -o /srv/updater/update.sh https://raw.githubusercontent.com/Edery10/pterodactyl-updater/develop/update.sh
 echo "Adding main update script to crontab.."
 crontab -l | {
   cat
